@@ -12,7 +12,7 @@ automation:
 - notification when website offline
 - auto restart failed website
 
-#Building plan:
+# Building plan:
 - hosting dashboard
 - python API
 - connect docker to API
