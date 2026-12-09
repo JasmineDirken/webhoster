@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Webhoster</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="index.html">Webhoster <small>your hosting server</small></a>
+    <button class="btn btn-primary" id="add-open">Add website</button>
+  </header>
+
+  <main>
+    <section aria-labelledby="server-title">
+      <h1 id="server-title">Server</h1>
+      <div class="meters">
+        <div class="meter">
+          <div class="meter-head"><span>CPU</span><span class="meter-value" id="cpu-value">–</span></div>
+          <div class="meter-bar"><div class="meter-fill" id="cpu-fill"></div></div>
+          <div class="meter-detail" id="cpu-detail">Loading…</div>
+        </div>
+        <div class="meter">
+          <div class="meter-head"><span>Memory</span><span class="meter-value" id="ram-value">–</span></div>
+          <div class="meter-bar"><div class="meter-fill" id="ram-fill"></div></div>
+          <div class="meter-detail" id="ram-detail">Loading…</div>
+        </div>
+        <div class="meter">
+          <div class="meter-head"><span>Disk</span><span class="meter-value" id="disk-value">–</span></div>
+          <div class="meter-bar"><div class="meter-fill" id="disk-fill"></div></div>
+          <div class="meter-detail" id="disk-detail">Loading…</div>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="sites-title">
+      <div class="section-head"><h2 id="sites-title">Websites</h2></div>
+      <div class="summary">
+        <span><strong id="count-total">0</strong>total</span>
+        <span><strong id="count-online">0</strong>online</span>
+        <span class="offline-count"><strong id="count-offline">0</strong>offline</span>
+      </div>
+      <table class="sites" id="sites-table">
+        <thead><tr><th>Name</th><th>Status</th><th>Port</th><th>Actions</th></tr></thead>
+        <tbody id="sites-body"></tbody>
+      </table>
+      <div class="empty hidden" id="sites-empty">No websites yet. Use “Add website” to upload your HTML, CSS and JS files.</div>
+    </section>
+  </main>
+
+  <dialog id="add-dialog">
+    <h2>Add website</h2>
+    <form id="add-form">
+      <div class="field">
+        <label for="site-name-input">Website name</label>
+        <input type="text" id="site-name-input" name="name" required pattern="[a-z0-9\-]+" placeholder="my-website">
+        <span class="hint">Lowercase letters, numbers and hyphens only.</span>
+      </div>
+      <div class="field">
+        <label for="site-files">Files</label>
+        <input type="file" id="site-files" name="files" multiple required accept=".html,.css,.js">
+        <span class="hint">Upload index.html plus any .css and .js files.</span>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="btn" id="add-cancel">Cancel</button>
+        <button type="submit" class="btn btn-primary">Deploy website</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="js/app.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/websites.js"></script>
+</body>
+</html>
